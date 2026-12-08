@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Help · Variation Media Downloader</title>
+    <style>
+      body { font: 15px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #172534; max-width: 760px; margin: 0 auto; padding: 32px 24px 60px; }
+      h1 { font-size: 24px; margin: 0 0 4px; }
+      h2 { font-size: 17px; margin: 30px 0 6px; }
+      p, li { color: #3c4a5a; }
+      code { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; background: #f2f4f7; padding: 1px 5px; border-radius: 4px; }
+      pre { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: #f5f7f9; padding: 12px 14px; border-radius: 8px; overflow: auto; }
+      .muted { color: #6b7785; }
+      header { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+    </style>
+  </head>
+  <body>
+    <header><img src="icons/48.png" width="40" height="40" alt="" /><div><h1>Variation Media Downloader</h1><div class="muted">Help and FAQ</div></div></header>
+
+    <h2>How do I use it?</h2>
+    <ol>
+      <li>Open a product page on a supported Amazon store (the address contains <code>/dp/</code>).</li>
+      <li>Click the extension button. The current variation appears first, marked <b>(Current)</b>. The other variations fill in as their pages load.</li>
+      <li>Press <b>Download</b> for everything, the arrow on a card for one variation, or tick cards and choose <b>Selected variations</b> from the Download menu.</li>
+    </ol>
+
+    <h2>How are files named?</h2>
+    <p>Every file and ZIP carries the ASIN and the variation name. With the default settings, <b>Download</b> saves:</p>
+    <pre>Amazon-Media/B0DHGF9KV5_all-variations.zip
+├─ B0DHGF9KV5_Black_5.7in-x-8.3in.zip
+│   ├─ B0DHGF9KV5_Black_5.7in-x-8.3in_01.jpg
+│   └─ …
+├─ B0DHGG5633_Black_8.5in-x-11in.zip
+├─ videos/B0DHGF9KV5_video-01.mp4   (videos shared by every variation)
+└─ manifest.csv</pre>
+    <p>Inside a variation name, words are joined with <code>-</code> and dimensions with <code>_</code>. Inch marks become <code>in</code>, foot marks <code>ft</code>, and <code>&amp;</code> becomes <code>and</code>. You can change every template in <b>Settings</b>.</p>
+
+    <h2>Can I get separate ZIPs instead of one big one?</h2>
+    <p>Yes. In Settings, choose <b>A separate ZIP per variation</b>, or <b>a folder per variation</b> inside one ZIP. Very large downloads (over 500 MB, or more than 40 variations) switch to separate ZIPs automatically.</p>
+
+    <h2>Can I close the popup while it downloads?</h2>
+    <p>Yes. The download keeps running in the background. Reopen the popup to see progress or the result.</p>
+
+    <h2>Amazon asked for a CAPTCHA</h2>
+    <p>Loading many variation pages can make Amazon ask whether you are a person. The extension stops and never tries to get around it. Open any Amazon page, solve the CAPTCHA, then press <b>Retry</b> in the popup. Setting <b>Variation pages loaded at once</b> to 1 makes this less likely.</p>
+
+    <h2>Some videos say "HLS"</h2>
+    <p>Amazon often streams videos in pieces (HLS) instead of as one MP4. With <b>Download streaming (HLS) videos</b> on, the extension downloads the best-quality stream and joins the pieces into one file. This is a beta feature: the result is <code>.mp4</code> when Amazon uses MP4 pieces and <code>.ts</code> (plays in VLC) otherwise, and a stream whose sound is a separate track may come out silent.</p>
+
+    <h2>What does Export do?</h2>
+    <p>It saves a CSV file (opens in Excel or Google Sheets) with one row per file: marketplace, parent ASIN, ASIN, whether it is the current variation, variation, position, slot, file name, URL, width, height and type.</p>
+
+    <h2>A variation says "uses shared images"</h2>
+    <p>Amazon showed no images of its own for that variation, so its ZIP uses the current variation's images.</p>
+
+    <h2>"Couldn't read this page"</h2>
+    <p>Amazon changes its pages from time to time. Press <b>Copy debug info</b> and send it to the developer.</p>
+
+    <h2>Privacy</h2>
+    <p>Everything happens in your browser. The extension only reads the Amazon page you open and the pages of its variations, downloads media from Amazon's image servers, and saves files to your computer. It collects, stores and sends no personal data.</p>
+
+    <h2>Legal</h2>
+    <p class="muted">Not affiliated with, endorsed by, or sponsored by Amazon. Product images and videos belong to their owners. You are responsible for how you use downloaded files.</p>
+  </body>
+</html>

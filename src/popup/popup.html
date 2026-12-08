@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Variation Media Downloader</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="hdr">
+        <img src="icons/32.png" alt="" width="22" height="22" />
+        <span class="hdr-name">Variation Media Downloader</span>
+        <span class="hdr-ver" id="version"></span>
+      </header>
+
+      <div class="body">
+        <nav class="rail" aria-label="Sections">
+          <button class="rail-btn active" data-view="home" title="Home" aria-label="Home">
+            <svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+          </button>
+          <button class="rail-btn" data-view="help" title="Help" aria-label="Help">
+            <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 16.2a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Zm1.6-5.6c-.8.5-1 .8-1 1.5v.3h-2.1v-.4c0-1.4.5-2.1 1.6-2.8.8-.5 1.1-.9 1.1-1.5 0-.7-.6-1.2-1.4-1.2-.9 0-1.5.6-1.6 1.5H8.1C8.2 7.8 9.7 6.4 12 6.4c2.2 0 3.6 1.2 3.6 3 0 1.3-.7 2.2-2 3.2Z"/></svg>
+          </button>
+          <button class="rail-btn" data-view="settings" title="Settings" aria-label="Settings">
+            <svg viewBox="0 0 24 24"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3h-4l-.4 2.9a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1L11 21h4l.4-2.9a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>
+          </button>
+        </nav>
+
+        <main>
+          <!-- HOME -->
+          <section id="view-home" class="view">
+            <div id="state" class="state" hidden></div>
+            <div id="job" class="job" hidden></div>
+            <div id="captcha" class="banner warn" hidden>
+              <div>Amazon asked for a CAPTCHA. Open any Amazon page, solve it, then press Retry.</div>
+              <button class="btn small" id="captcha-retry">Retry</button>
+            </div>
+
+            <div id="content" hidden>
+              <div class="tabs" role="tablist">
+                <button class="tab active" data-tab="images" role="tab" id="tab-images">Images (0)</button>
+                <button class="tab" data-tab="videos" role="tab" id="tab-videos">Videos (0)</button>
+              </div>
+
+              <div class="toolbar">
+                <button class="btn ghost" id="export-all" title="Export every file as a CSV (opens in Excel)">
+                  <svg viewBox="0 0 24 24" class="ico"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 13l2.5 3L8 19M12 19h4"/></svg>
+                  <span>Export (0)</span>
+                </button>
+                <div class="split">
+                  <button class="btn primary" id="dl-main">
+                    <svg viewBox="0 0 24 24" class="ico"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+                    <span>Download (0)</span>
+                  </button>
+                  <button class="btn primary caret" id="dl-caret" aria-haspopup="menu" aria-label="More download options">
+                    <svg viewBox="0 0 24 24" class="ico"><path d="m7 10 5 5 5-5"/></svg>
+                  </button>
+                  <div class="menu" id="dl-menu" role="menu" hidden>
+                    <button role="menuitem" data-dl="all">All variations <small>(master ZIP)</small></button>
+                    <button role="menuitem" data-dl="selected">Selected variations <small id="sel-count">(0)</small></button>
+                    <button role="menuitem" data-dl="current">Current variation only</button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="panel-images" class="panel">
+                <div class="sec-head">
+                  <label class="chk"><input type="checkbox" id="select-all" /> <span id="var-count">Variations (0)</span></label>
+                  <span class="muted" id="load-status"></span>
+                </div>
+                <div id="cards"></div>
+                <button class="btn ghost wide" id="load-more" hidden></button>
+              </div>
+
+              <div id="panel-videos" class="panel" hidden>
+                <div class="sec-head">
+                  <span id="video-count">Videos (0)</span>
+                  <button class="btn small" id="dl-videos">Download all videos</button>
+                </div>
+                <div id="videos"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SETTINGS -->
+          <section id="view-settings" class="view" hidden>
+            <form id="settings" autocomplete="off">
+              <h2>File names</h2>
+              <p class="muted">Tokens: <code>{asin}</code> <code>{variation}</code> <code>{index}</code> <code>{slot}</code> <code>{ext}</code> <code>{parent_asin}</code> <code>{marketplace}</code> <code>{date}</code> <code>{count}</code></p>
+              <label class="field">Image file<input name="imageTemplate" spellcheck="false" /></label>
+              <label class="field">Variation ZIP<input name="zipTemplate" spellcheck="false" /></label>
+              <label class="field">Video file<input name="videoTemplate" spellcheck="false" /></label>
+              <label class="field">Master ZIP<input name="masterTemplate" spellcheck="false" /></label>
+              <div class="preview" id="name-preview"></div>
+
+              <h2>Packaging</h2>
+              <label class="radio"><input type="radio" name="packaging" value="nested" /> One ZIP containing a ZIP per variation</label>
+              <label class="radio"><input type="radio" name="packaging" value="folders" /> One ZIP containing a folder per variation</label>
+              <label class="radio"><input type="radio" name="packaging" value="separate" /> A separate ZIP per variation</label>
+              <label class="chk"><input type="checkbox" name="includeManifestCsv" /> Add manifest.csv to the master ZIP</label>
+
+              <h2>Media</h2>
+              <label class="chk"><input type="checkbox" name="includeVideos" /> Include videos when downloading variations</label>
+              <label class="chk"><input type="checkbox" name="videosInEveryVariationZip" /> Put shared videos in every variation ZIP (instead of once in <code>videos/</code>)</label>
+              <label class="chk"><input type="checkbox" name="hlsDownload" /> Download streaming (HLS) videos <span class="badge">beta</span></label>
+              <label class="chk"><input type="checkbox" name="dedupeAcrossVariations" /> Skip images already saved for an earlier variation</label>
+              <label class="chk"><input type="checkbox" name="useEmbeddedImageMap" /> Use image data embedded in the page when available (fewer page loads)</label>
+
+              <h2>Downloading</h2>
+              <label class="field">Folder inside Downloads<input name="downloadFolder" spellcheck="false" /></label>
+              <label class="chk"><input type="checkbox" name="saveAs" /> Ask where to save each file</label>
+              <label class="field inline">Variation pages loaded at once
+                <select name="pageConcurrency"><option>1</option><option>2</option><option>3</option></select>
+              </label>
+              <label class="field inline">Files downloaded at once
+                <select name="mediaConcurrency"><option>2</option><option>4</option><option>6</option><option>8</option></select>
+              </label>
+              <div class="row-end">
+                <button type="button" class="btn ghost" id="reset-settings">Reset to defaults</button>
+                <span class="muted" id="saved-note"></span>
+              </div>
+            </form>
+          </section>
+        </main>
+      </div>
+
+      <footer class="ftr">Not affiliated with, endorsed by, or sponsored by Amazon. You are responsible for how you use downloaded files.</footer>
+    </div>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

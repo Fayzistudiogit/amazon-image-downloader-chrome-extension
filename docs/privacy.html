@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy · Variation Media Downloader</title>
+<meta name="description" content="Privacy policy for the Amazon Variation Media Downloader Chrome extension. It collects no personal data and sends nothing to its developer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Sofia+Sans+Condensed:wght@800&display=swap" rel="stylesheet">
+<style>
+/* VOICE formal document, calm and plain: a policy people should be able to read in two minutes
+   IDEA the extension's own popup: navy header bar, white sheet, one orange accent
+   PICTURE a three-stop route (Amazon → your browser → your Downloads folder), with the developer's server crossed out
+   COLOUR white sheet, navy #172534 ink and header band, orange #e8800f accent; night: navy ground, warm white ink
+   TYPE Sofia Sans Condensed 800 for the title, Instrument Sans for everything else
+   LAYOUT navy band with title and the one-line answer, route diagram under it full width, then sections in one 720px column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1923);--ink:light-dark(#172534,#eef1f4);--soft:light-dark(#4a5868,#a9b4c0);--line:light-dark(#e3e7ec,#26333f);--panel:light-dark(#f5f7f9,#16222d);--accent:light-dark(#c96c06,#f29a3a);--band:#172534;--bandink:#ffffff;--no:light-dark(#b42318,#ff8a7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+a{color:var(--accent)}
+code{font:14px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--band);color:var(--bandink);padding-block:clamp(28px,5vw,56px) clamp(84px,9vw,110px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;opacity:.9;margin-bottom:22px}
+.brand svg{flex:none}
+h1{font:800 clamp(36px,6vw,52px)/1.05 "Sofia Sans Condensed","Arial Narrow",sans-serif;letter-spacing:-.01em;margin:0 0 14px;text-wrap:balance}
+.answer{font-size:clamp(18px,2.2vw,21px);line-height:1.45;max-width:40em;margin:0 0 16px;color:#e7ecf1}
+.dates{font-size:14px;color:#aebccb;margin:0}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" fill="#24384d"/><rect x="10" y="6" width="16" height="14" rx="2.5" fill="#ff9933"/><rect x="8" y="8" width="16" height="14" rx="2.5" fill="#ffc478"/><rect x="6" y="10" width="16" height="14" rx="2.5" fill="#fff"/><path d="M14 13v6m-3-2.5 3 3 3-3M10.5 22h7" stroke="#172534" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Amazon Variation Media Downloader
+    </div>
+    <h1>Privacy policy</h1>
+    <p class="answer">This Chrome extension collects no personal data. It has no server, so everything it does happens inside your own browser.</p>
+    <p class="dates">Effective 7 December 2026 · applies to version 0.1.1 and later</p>
+  </div>
+</header>
+
+<style>
+.route{margin-top:clamp(-76px,-7vw,-60px)}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.5vw,26px);box-shadow:0 10px 30px rgba(23,37,52,.12)}
+.stop{background:var(--panel);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.stop svg{width:34px;height:34px;flex:none}
+.stop b{font-size:17px}
+.stop span{color:var(--soft);font-size:14.5px;line-height:1.45}
+.stop.you{background:color-mix(in srgb,var(--accent) 12%,var(--bg));outline:2px solid color-mix(in srgb,var(--accent) 55%,transparent)}
+.arrow{display:grid;place-items:center;color:var(--accent)}
+.arrow svg{width:30px;height:30px}
+.never{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px 16px;border:1.5px dashed var(--line);border-radius:10px;color:var(--soft);font-size:15px}
+.never svg{width:26px;height:26px;flex:none;color:var(--no)}
+.never b{color:var(--ink)}
+@media(max-width:760px){.flow{grid-template-columns:minmax(0,1fr)}.arrow svg{transform:rotate(90deg)}}
+</style>
+<section class="wrap route" aria-label="Where data goes">
+  <div class="flow">
+    <div class="stop">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 13h6M7 16h10"/></svg>
+      <b>Amazon</b>
+      <span>The product page you open, its variation pages, and Amazon's image and video servers.</span>
+    </div>
+    <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></div>
+    <div class="stop you">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v5.5M4.2 16.5l4.8-2.8M19.8 16.5 15 13.7"/></svg>
+      <b>Your browser</b>
+      <span>The extension finds the image and video addresses and builds the ZIP files here.</span>
+    </div>
+    <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></div>
+    <div class="stop">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10v6m-2.5-2.5L12 16l2.5-2.5"/></svg>
+      <b>Your Downloads folder</b>
+      <span>The files you asked for are saved on your computer, and nowhere else.</span>
+    </div>
+  </div>
+  <div class="never">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m6 6 12 12"/></svg>
+    <span><b>No developer server.</b> Nothing about you, your browsing or your downloads is sent to the developer or to anyone else.</span>
+  </div>
+</section>
+
+<style>
+.doc{max-width:760px;margin:0 auto;padding:clamp(30px,5vw,52px) max(5vw,16px) 24px}
+.doc h2{font-size:23px;line-height:1.25;margin:38px 0 10px;text-wrap:balance}
+.doc h2:first-child{margin-top:0}
+.doc p,.doc li{color:var(--ink)}
+.doc ul{padding-left:1.25em;margin:8px 0 14px}
+.doc li{margin:5px 0}
+.doc li::marker{color:var(--accent)}
+.scroll{overflow-x:auto;margin:12px 0 6px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--line)}
+th{background:var(--panel);font-weight:600}
+tr:last-child td{border-bottom:0}
+td:first-child{white-space:nowrap;font-weight:600}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:10px 12px;border-bottom:1px solid var(--line)}.stack tr:last-child{border-bottom:0}.stack td{border:0;padding:2px 0;white-space:normal}.stack td::before{content:attr(data-l);display:block;font-size:13px;font-weight:400;color:var(--soft)}}
+.note{background:var(--panel);border-radius:10px;padding:14px 16px;font-size:15px;color:var(--soft)}
+</style>
+<main class="doc">
+  <h2>What the extension reads, and only when you click it</h2>
+  <p>The extension does nothing on any website until you click its toolbar button on an Amazon product page. Then it reads:</p>
+  <ul>
+    <li>The product page that is open in that tab: its title, ASIN, variation names (such as colour and size) and the addresses of its images and videos.</li>
+    <li>The pages of that product's other variations, on the same Amazon store. They are loaded the same way your browser loads them when you click through the variations yourself.</li>
+    <li>The image and video files themselves, from Amazon's media servers, when you press Download.</li>
+  </ul>
+  <p>It never reads your Amazon account details, orders, addresses, payment information, passwords or messages, and it never reads pages on any other website.</p>
+
+  <h2>What it stores, and where</h2>
+  <p>Everything it keeps stays inside your browser:</p>
+  <ul>
+    <li><b>Your settings</b> (file name templates, ZIP layout, download folder), kept in Chrome's extension storage until you change them or remove the extension.</li>
+    <li><b>A short-lived list of image addresses</b> per product, so reopening the popup doesn't reload every variation page. It's kept for up to six hours, and Chrome deletes it when you close the browser.</li>
+    <li><b>The progress of the current download</b>, so the popup can show it after you reopen it. Chrome deletes this when you close the browser too.</li>
+    <li><b>The files you download</b>, saved to your Downloads folder like any other download.</li>
+  </ul>
+
+  <h2>What it never does</h2>
+  <ul>
+    <li>It doesn't collect, record or transmit personal information, browsing history or how you use it.</li>
+    <li>It has no analytics, tracking, advertising or cookies of its own.</li>
+    <li>It doesn't sell, rent or share data with anyone, because it has none to share.</li>
+    <li>It doesn't load or run code from the internet. All of its code ships inside the extension.</li>
+    <li>It doesn't try to get around Amazon's CAPTCHA or sign-in checks. If Amazon asks for one, the extension stops and asks you to solve it yourself.</li>
+  </ul>
+
+  <h2>Why it asks for each permission</h2>
+  <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>Permission</th><th>What it is used for</th></tr></thead>
+      <tbody>
+        <tr><td data-l="Permission">downloads</td><td data-l="Used for">Saving the ZIP, image, video and CSV files you ask for.</td></tr>
+        <tr><td data-l="Permission">storage</td><td data-l="Used for">Keeping your settings, the short-lived image address list and download progress, all in your browser.</td></tr>
+        <tr><td data-l="Permission">offscreen</td><td data-l="Used for">Building ZIP files in a hidden extension page, because the extension's background worker can't create files to save.</td></tr>
+        <tr><td data-l="Permission">scripting</td><td data-l="Used for">Adding the extension's page reader to the Amazon tab when you click the toolbar button.</td></tr>
+        <tr><td data-l="Permission">Amazon store sites</td><td data-l="Used for">Reading the product page you open and its variation pages, on the 22 Amazon stores the extension supports.</td></tr>
+        <tr><td data-l="Permission">Amazon media servers</td><td data-l="Used for">Downloading product images and videos from <code>media-amazon.com</code> and <code>ssl-images-amazon.com</code>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The extension doesn't ask for access to all websites, your tabs, your cookies or your browsing history.</p>
+
+  <h2>Chrome Web Store user data policy</h2>
+  <p>The use of information received by this extension complies with the <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Chrome Web Store User Data Policy</a>, including the Limited Use requirements. The extension only uses page information to provide its single purpose: downloading the images and videos of the Amazon product you're viewing.</p>
+
+  <h2>Children</h2>
+  <p>The extension isn't directed at children under 13 and collects no information from anyone, children included.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>If a future version changes what the extension reads or stores, this page will be updated before that version is released, and the effective date at the top will change.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about this policy can be sent through the support contact on the extension's Chrome Web Store page.</p>
+
+  <p class="note">Amazon Variation Media Downloader is an independent tool. It is not affiliated with, endorsed by, or sponsored by Amazon. Product images and videos belong to their owners, and you are responsible for how you use downloaded files.</p>
+</main>
+
+<style>
+.foot{border-top:1px solid var(--line);margin-top:28px;padding-block:20px 32px;color:var(--soft);font-size:14px}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <span><a href="./">Amazon Variation Media Downloader</a> · Privacy policy</span>
+    <span>Last updated 7 December 2026</span>
+  </div>
+</footer>
+
+</body>
+</html>
